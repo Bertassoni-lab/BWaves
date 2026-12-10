@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seu voucher · Vitrine BW</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/logo-bw.png">
+<meta name="theme-color" content="#0c0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261123a">
+<style>
+.voucher{max-width:540px;display:grid;gap:16px}
+.voucher img{width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line);background:#061A27;aspect-ratio:1080/1350}
+.voucher .acts{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/logo-bw.png" alt="Business Wave"><b>Seu voucher</b></a>
+    <nav><a class="btn sm ghost" href="./">Ver a vitrine</a></nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-block:28px 64px">
+  <section id="semLink" hidden style="max-width:560px;display:grid;gap:12px">
+    <h1 style="font-style:italic;font-size:44px;line-height:1">Abra pelo seu link pessoal</h1>
+    <p style="color:var(--muted);margin:0">O voucher abre pelo link que você recebeu no WhatsApp. Se não encontrar, fale com a organização no Instagram <a href="https://instagram.com/businesswavelitoral" target="_blank" rel="noopener">@businesswavelitoral</a> que reenviamos.</p>
+  </section>
+
+  <section id="voucher" class="voucher" hidden>
+    <p class="eyebrow" style="margin:0">Cortesia MaresiasTur + Business Wave</p>
+    <h1 style="font-style:italic;font-size:clamp(36px,8vw,52px);line-height:1">Seu passeio de barco nas ilhas</h1>
+    <p style="color:var(--muted);margin:0">A turma do BW vai junta no <b>sábado 19/12</b> ou no <b>domingo 20/12</b>, às 13h30. Não pode nessas datas? Use até 31/03/2027, agendando com a MaresiasTur pelo WhatsApp com 48 h de antecedência.</p>
+    <img id="img" alt="Voucher do passeio de barco nas ilhas com a MaresiasTur" width="1080" height="1350">
+    <div class="acts">
+      <a class="btn" id="baixar" download>Baixar o voucher</a>
+      <a class="btn ghost" id="whats" target="_blank" rel="noopener">Agendar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<script src="assets/config.js"></script>
+<script>
+// O link de cada voucher é voucher.html#<código secreto>. A imagem fica no Storage
+// (bucket bw-logos, pasta vouchers/), não no repositório, que é público.
+(function () {
+  var cod = decodeURIComponent(location.hash.slice(1)).trim();
+  if (!/^[a-z0-9]{12,40}$/i.test(cod)) { document.getElementById('semLink').hidden = false; return; }
+  var url = BW_CONFIG.SUPABASE_URL + '/storage/v1/object/public/bw-logos/vouchers/' + cod + '.png';
+  var img = document.getElementById('img');
+  img.onerror = function () { document.getElementById('voucher').hidden = true; document.getElementById('semLink').hidden = false; };
+  img.src = url;
+  var baixar = document.getElementById('baixar');
+  baixar.href = url; baixar.setAttribute('download', 'voucher-maresiastur.png');
+  var msg = 'Olá! Ganhei o voucher do passeio de barco da Business Wave e quero agendar.';
+  document.getElementById('whats').href = 'https://wa.me/5512996509051?text=' + encodeURIComponent(msg);
+  document.getElementById('voucher').hidden = false;
+})();
+</script>
+</body>
+</html>
