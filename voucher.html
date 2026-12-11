@@ -47,10 +47,12 @@
 <script>
 // O link de cada voucher é voucher.html#<código secreto>. A imagem fica no Storage
 // (bucket bw-logos, pasta vouchers/), não no repositório, que é público.
+// A arte atual é <código>-v2.png: o público só insere no bucket, não substitui,
+// então arte nova entra com outro sufixo e o link enviado continua o mesmo.
 (function () {
   var cod = decodeURIComponent(location.hash.slice(1)).trim();
   if (!/^[a-z0-9]{12,40}$/i.test(cod)) { document.getElementById('semLink').hidden = false; return; }
-  var url = BW_CONFIG.SUPABASE_URL + '/storage/v1/object/public/bw-logos/vouchers/' + cod + '.png';
+  var url = BW_CONFIG.SUPABASE_URL + '/storage/v1/object/public/bw-logos/vouchers/' + cod + '-v2.png';
   var img = document.getElementById('img');
   img.onerror = function () { document.getElementById('voucher').hidden = true; document.getElementById('semLink').hidden = false; };
   img.src = url;
